@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Codex — Web Studio by Student Developers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0F14;
+    --panel:rgba(255,255,255,0.045);
+    --panel-border:rgba(255,255,255,0.09);
+    --violet:#7C5CFF;
+    --cyan:#41E1C4;
+    --text:#E7ECF3;
+    --muted:#8B96A8;
+    --display:'Space Grotesk',sans-serif;
+    --body:'Inter',sans-serif;
+    --mono:'JetBrains Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:'';
+    position:fixed;inset:0;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(124,92,255,0.12), transparent 45%),
+      radial-gradient(circle at 85% 30%, rgba(65,225,196,0.08), transparent 40%);
+    pointer-events:none;z-index:0;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;position:relative;z-index:1;}
+  a{color:inherit;text-decoration:none;}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(11,15,20,0.7);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--panel-border);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-weight:600;font-size:18px;}
+  .logo .mark{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:34px;height:34px;border-radius:8px;
+    background:linear-gradient(135deg,var(--violet),var(--cyan));
+    color:#0B0F14;font-family:var(--mono);font-weight:700;font-size:14px;
+  }
+  .navlinks{display:flex;gap:34px;font-size:14.5px;color:var(--muted);}
+  .navlinks a:hover{color:var(--text);}
+  @media (max-width:780px){.navlinks{display:none;}}
+
+  /* HERO */
+  .hero{padding:168px 0 90px;position:relative;}
+  .eyebrow{
+    font-family:var(--mono);font-size:13px;color:var(--cyan);
+    letter-spacing:0.5px;display:flex;align-items:center;gap:8px;margin-bottom:22px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+  .hero h1{
+    font-family:var(--display);font-weight:700;
+    font-size:clamp(36px,6vw,64px);line-height:1.08;letter-spacing:-1px;
+    max-width:760px;
+  }
+  .hero h1 span{
+    background:linear-gradient(135deg,var(--violet),var(--cyan));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lead{
+    margin-top:22px;font-size:18px;color:var(--muted);max-width:560px;
+  }
+  .hero-actions{display:flex;gap:16px;margin-top:36px;flex-wrap:wrap;}
+  .btn{
+    font-family:var(--body);font-weight:600;font-size:14.5px;
+    padding:13px 26px;border-radius:10px;cursor:pointer;border:1px solid transparent;
+    display:inline-flex;align-items:center;gap:8px;transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{background:linear-gradient(135deg,var(--violet),#9B7BFF);color:#fff;box-shadow:0 8px 24px rgba(124,92,255,0.35);}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{border-color:var(--panel-border);color:var(--text);background:var(--panel);}
+  .btn-ghost:hover{border-color:var(--cyan);}
+
+  /* TERMINAL SIGNATURE */
+  .terminal{
+    margin-top:64px;max-width:680px;
+    background:#0E1420;border:1px solid var(--panel-border);
+    border-radius:14px;overflow:hidden;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.6);
+  }
+  .term-bar{
+    display:flex;align-items:center;gap:8px;padding:11px 16px;
+    background:rgba(255,255,255,0.03);border-bottom:1px solid var(--panel-border);
+  }
+  .term-bar span{width:11px;height:11px;border-radius:50%;}
+  .term-bar .r{background:#FF6159;} .term-bar .y{background:#FFBD2E;} .term-bar .g{background:#27C93F;}
+  .term-bar .file{margin-left:10px;font-family:var(--mono);font-size:12px;color:var(--muted);}
+  .term-body{padding:22px 22px 26px;font-family:var(--mono);font-size:14px;color:#cfd6e2;min-height:130px;}
+  .term-body .line{margin-bottom:6px;}
+  .term-body .prompt{color:var(--cyan);}
+  .term-body .out{color:var(--muted);}
+  .caret{display:inline-block;width:8px;height:16px;background:var(--cyan);margin-left:2px;vertical-align:middle;animation:blink 1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+
+  section{padding:100px 0;position:relative;}
+  .section-head{margin-bottom:52px;max-width:600px;}
+  .section-head .tag{font-family:var(--mono);font-size:13px;color:var(--violet);margin-bottom:12px;display:block;}
+  .section-head h2{font-family:var(--display);font-weight:600;font-size:clamp(28px,4vw,40px);letter-spacing:-0.5px;}
+  .section-head p{color:var(--muted);margin-top:14px;font-size:16px;}
+
+  /* GLASS CARD BASE */
+  .glass{
+    background:var(--panel);border:1px solid var(--panel-border);
+    border-radius:16px;backdrop-filter:blur(10px);
+  }
+
+  /* SERVICES */
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  @media (max-width:900px){.services-grid{grid-template-columns:1fr;}}
+  .svc-card{padding:30px 26px;display:flex;flex-direction:column;height:100%;transition:border-color .2s, transform .2s;}
+  .svc-card:hover{border-color:rgba(124,92,255,0.4);transform:translateY(-4px);}
+  .svc-card .num{font-family:var(--mono);font-size:12px;color:var(--cyan);margin-bottom:18px;}
+  .svc-card h3{font-family:var(--display);font-size:21px;font-weight:600;margin-bottom:10px;}
+  .svc-card p{color:var(--muted);font-size:14.5px;flex:1;}
+  .svc-card .price{
+    margin-top:22px;padding-top:18px;border-top:1px solid var(--panel-border);
+    font-family:var(--mono);font-size:13px;color:var(--muted);
+  }
+  .svc-card .price b{font-family:var(--display);font-size:22px;color:var(--text);display:block;margin-top:4px;}
+  .badge{
+    display:inline-block;font-family:var(--mono);font-size:11px;color:var(--cyan);
+    border:1px solid rgba(65,225,196,0.35);padding:3px 10px;border-radius:20px;margin-bottom:14px;width:fit-content;
+  }
+
+  /* TEAM */
+  .team-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:520px;}
+  @media (max-width:560px){.team-grid{grid-template-columns:1fr;}}
+  .team-card{padding:28px 22px;text-align:center;}
+  .avatar{
+    width:64px;height:64px;border-radius:50%;margin:0 auto 16px;
+    background:linear-gradient(135deg,var(--violet),var(--cyan));
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--display);font-weight:700;font-size:22px;color:#0B0F14;
+  }
+  .team-card h4{font-family:var(--display);font-size:17px;font-weight:600;}
+  .team-card .role{color:var(--cyan);font-family:var(--mono);font-size:12px;margin-top:6px;}
+  .team-card p{color:var(--muted);font-size:13.5px;margin-top:12px;}
+
+  /* PROJECT SHOWCASE */
+  .project-card{padding:0;overflow:hidden;}
+  .project-top{padding:30px 32px;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;border-bottom:1px solid var(--panel-border);}
+  .project-top h3{font-family:var(--display);font-size:24px;font-weight:600;}
+  .project-top .tagline{color:var(--cyan);font-family:var(--mono);font-size:13px;margin-top:8px;}
+  .stack-pills{display:flex;gap:8px;flex-wrap:wrap;}
+  .pill{font-family:var(--mono);font-size:12px;padding:5px 12px;border:1px solid var(--panel-border);border-radius:20px;color:var(--muted);}
+  video{width:100%;display:block;background:#000;}
+  .video-frame{position:relative;width:100%;padding-top:56.25%;background:#000;}
+  .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:none;display:block;}
+
+  @media (max-width:600px){
+    .hero{padding:140px 0 60px;}
+    .terminal{max-width:100%;}
+    section{padding:70px 0;}
+    .project-top{padding:22px 20px;}
+    .svc-card{padding:24px 20px;}
+  }
+
+  /* TESTIMONIALS */
+  .testi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+  @media (max-width:780px){.testi-grid{grid-template-columns:1fr;}}
+  .testi-card{padding:30px;}
+  .testi-card .quote{font-size:15.5px;color:var(--text);}
+  .testi-card .who{margin-top:18px;font-family:var(--mono);font-size:12.5px;color:var(--muted);}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+  @media (max-width:780px){.contact-grid{grid-template-columns:1fr;}}
+  .contact-info .item{margin-bottom:22px;}
+  .contact-info .label{font-family:var(--mono);font-size:12px;color:var(--cyan);}
+  .contact-info .val{font-family:var(--display);font-size:18px;margin-top:4px;}
+  form{display:flex;flex-direction:column;gap:14px;}
+  input,textarea{
+    background:var(--panel);border:1px solid var(--panel-border);border-radius:10px;
+    padding:13px 16px;color:var(--text);font-family:var(--body);font-size:14.5px;
+  }
+  input:focus,textarea:focus{outline:none;border-color:var(--violet);}
+  textarea{resize:vertical;min-height:110px;}
+
+  footer{padding:40px 0;border-top:1px solid var(--panel-border);text-align:center;color:var(--muted);font-size:13.5px;font-family:var(--mono);}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.show{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo"><span class="mark">&lt;/&gt;</span>Codex</div>
+    <div class="navlinks">
+      <a href="#services">Services</a>
+      <a href="#team">Team</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="btn btn-primary" style="padding:10px 20px;font-size:13.5px;">Contact us</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span>Built by student developers, NIAT × Aurora University</div>
+    <h1>We build <span>fast, modern websites</span> for businesses that want to look bigger than they are.</h1>
+    <p class="lead">Codex is a two-person dev team designing and shipping production-ready sites — frontend, backend, and AI features included.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary">Start a project →</a>
+      <a href="#work" class="btn btn-ghost">See our work</a>
+    </div>
+
+    <div class="terminal">
+      <div class="term-bar">
+        <span class="r"></span><span class="y"></span><span class="g"></span>
+        <span class="file">codex@studio — build.sh</span>
+      </div>
+      <div class="term-body" id="termBody"></div>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">// services</span>
+      <h2>Pick a starting point</h2>
+      <p>Every project starts with a conversation — pricing scales with scope, starting from ₹10,000 for small business sites.</p>
+    </div>
+    <div class="services-grid">
+      <div class="glass svc-card reveal">
+        <div class="num">01</div>
+        <h3>Business Website</h3>
+        <p>A clean, responsive business website built with HTML, CSS & Bootstrap — pages, sections, and a contact form, fully mobile-ready.</p>
+        <div class="price">Starting at<b>₹10,000</b></div>
+      </div>
+      <div class="glass svc-card reveal">
+        <div class="num">02</div>
+        <h3>Video Editing</h3>
+        <p>Promo edits, reels, and product videos — cut, color, and paced to hold attention. Priced by length and complexity of the edit.</p>
+        <div class="price">Starting at<b>₹2,000</b></div>
+      </div>
+      <div class="glass svc-card reveal">
+        <div class="num">03</div>
+        <h3>AI Generations</h3>
+        <p>AI-generated images and visuals for your brand, products, or campaigns. Priced depending on the scope of the work.</p>
+        <div class="price">Starting at<b>₹2,000</b></div>
+      </div>
+      <div class="glass svc-card reveal">
+        <div class="num">04</div>
+        <h3>Logo Generation</h3>
+        <p>A distinct logo mark for your business — concepts, refinement, and final export files included.</p>
+        <div class="price">Starting at<b>₹3,000</b></div>
+      </div>
+      <div class="glass svc-card reveal">
+        <div class="num">05</div>
+        <h3>AI Ad Generator Agent</h3>
+        <p>An AI agent that generates ad creatives and copy for your campaigns on demand — built and configured for your brand.</p>
+        <div class="price">Starting at<b>₹7,000</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">// team</span>
+      <h2>The two of us</h2>
+      <p>First-year B.Tech developers, building real client work alongside our degree.</p>
+    </div>
+    <div class="team-grid">
+      <div class="glass team-card reveal">
+        <div class="avatar">M</div>
+        <h4>Meghana</h4>
+        <div class="role">Frontend, UI/UX & Design</div>
+        <p>Designs in Figma and Canva, then builds and edits the frontend UI to match — from concept to pixel-perfect, responsive code.</p>
+        <a href="https://www.linkedin.com/in/adepu-meghana-aba58234a/" target="_blank" style="display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--cyan);">
+          LinkedIn ↗
+        </a>
+      </div>
+      <div class="glass team-card reveal">
+        <div class="avatar">S</div>
+        <h4>Sai Sharanya</h4>
+        <div class="role">Backend, Database & AI Agents</div>
+        <p>Builds the backend, manages databases, and develops the AI agents that power features like Vakeel AI.</p>
+        <a href="https://www.linkedin.com/in/saisharanya-saisharanya-2a444b373/" target="_blank" style="display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--cyan);">
+          LinkedIn ↗
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">// project showcase</span>
+      <h2>What we've shipped</h2>
+      <p>A look at what we've shipped — straight from the browser.</p>
+    </div>
+    <div class="glass project-card reveal" style="margin-bottom:22px;">
+      <div class="project-top">
+        <div>
+          <h3>Promotional Website — Akshaya Hospitals</h3>
+          <div class="tagline">Clean, fast, and built to convert — a complete hospital promotional site in pure HTML, CSS & Bootstrap.</div>
+        </div>
+        <div class="stack-pills">
+          <span class="pill">HTML</span>
+          <span class="pill">CSS</span>
+          <span class="pill">Bootstrap</span>
+          <span class="pill">₹32,000</span>
+        </div>
+      </div>
+      <div class="video-frame"><iframe src="https://drive.google.com/file/d/12ouY4HW_Akrvw77zHN6uMmX2L4I_MkeY/preview" allow="autoplay"></iframe></div>
+    </div>
+    <div class="glass project-card reveal">
+      <div class="project-top">
+        <div>
+          <h3>RO Water Plant</h3>
+          <div class="tagline">A straightforward business site for a local water plant — built to bring in enquiries.</div>
+        </div>
+        <div class="stack-pills">
+          <span class="pill">HTML</span>
+          <span class="pill">CSS</span>
+          <span class="pill">Bootstrap</span>
+          <span class="pill" style="color:#FFBD2E;border-color:rgba(255,189,46,0.35);">₹8,000 — Sold</span>
+        </div>
+      </div>
+      <div class="video-frame"><iframe src="https://drive.google.com/file/d/1Jqz9c2b2JXOFayrMxwEjZY7kHwqBWvl1/preview" allow="autoplay"></iframe></div>
+    </div>
+    <div class="glass project-card reveal" style="margin-top:22px;">
+      <div class="project-top">
+        <div>
+          <h3>Vakeel AI</h3>
+          <div class="tagline">A full-stack web app with AI features layered in — React, Node.js, Express, MongoDB, and Python.</div>
+        </div>
+        <div class="stack-pills">
+          <span class="pill">React</span>
+          <span class="pill">Node.js</span>
+          <span class="pill">MongoDB</span>
+          <span class="pill" style="color:#FFBD2E;border-color:rgba(255,189,46,0.35);">Ongoing</span>
+        </div>
+      </div>
+      <div class="video-frame"><iframe src="https://drive.google.com/file/d/1mywHcAzAqhxoWpm3pStz767Xm5OlSVxj/preview" allow="autoplay"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">// testimonials</span>
+      <h2>What clients say</h2>
+      <p>We're early — these slots are ready for your first reviews.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="glass testi-card reveal">
+        <p class="quote">"Add your first client testimonial here once a project wraps up — keep it short and specific."</p>
+        <div class="who">— Client name, Business name</div>
+      </div>
+      <div class="glass testi-card reveal">
+        <p class="quote">"A second testimonial slot — great for quoting on turnaround time or communication."</p>
+        <div class="who">— Client name, Business name</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">// contact</span>
+      <h2>Let's build something</h2>
+      <p>Tell us about your business and what you need — we'll get back within a day.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="item">
+          <div class="label">EMAIL</div>
+          <div class="val">codexcreators4@gmail.com</div>
+        </div>
+        <div class="item">
+          <div class="label">PHONE</div>
+          <div class="val">+91 93980 78427</div>
+        </div>
+        <div class="item">
+          <div class="label">PHONE</div>
+          <div class="val">+91 72869 52569</div>
+        </div>
+      </div>
+      <div class="glass reveal" style="padding:34px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px;">
+        <span class="badge" style="color:#25D366;border-color:rgba(37,211,102,0.4);">Fastest way to reach us</span>
+        <h3 style="font-family:var(--display);font-size:22px;font-weight:600;">Chat with us on WhatsApp</h3>
+        <p style="color:var(--muted);font-size:14.5px;">Tell us what you need built — we usually reply within a few hours.</p>
+        <a href="https://wa.me/919398078427?text=Hi%20Codex%2C%20I%27d%20like%20to%20talk%20about%20a%20website%20project" target="_blank" class="btn btn-primary" style="background:#25D366;box-shadow:0 8px 24px rgba(37,211,102,0.35);">
+          Message us on WhatsApp →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Codex — built by Meghana & Sai Sharanya · NIAT × Aurora Deemed to be University
+</footer>
+
+<script>
+  const lines = [
+    {p:'$ ', cmd:'npx create-codex-site --client="your-business"'},
+    {o:'✓ Designing UI in Figma...'},
+    {o:'✓ Building frontend (HTML/CSS/Bootstrap)...'},
+    {o:'✓ Wiring backend (Node.js + MongoDB)...'},
+    {o:'✓ Site ready — deployed.'},
+  ];
+  const term = document.getElementById('termBody');
+  let li = 0;
+  function typeLine(){
+    if(li >= lines.length){ return; }
+    const item = lines[li];
+    const div = document.createElement('div');
+    div.className = 'line';
+    term.appendChild(div);
+    if(item.cmd){
+      let i=0;
+      const txt = item.cmd;
+      div.innerHTML = '<span class="prompt">$</span> ';
+      function type(){
+        if(i<txt.length){
+          div.innerHTML = '<span class="prompt">$</span> ' + txt.slice(0,i+1) + '<span class="caret"></span>';
+          i++; setTimeout(type, 28);
+        } else {
+          div.innerHTML = '<span class="prompt">$</span> ' + txt;
+          li++; setTimeout(typeLine, 250);
+        }
+      }
+      type();
+    } else {
+      div.innerHTML = '<span class="out">'+item.o+'</span>';
+      li++; setTimeout(typeLine, 450);
+    }
+  }
+  typeLine();
+
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); } });
+  }, {threshold:0.15});
+  reveals.forEach(el=>obs.observe(el));
+</script>
+
+</body>
+</html>
